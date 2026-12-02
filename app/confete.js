@@ -11,12 +11,10 @@ export default function Confete() {
   const [terminou, setTerminou] = useState(false);
 
   useEffect(() => {
-    // Respeita quem prefere menos animação
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setTerminou(true);
-      return;
-    }
-    const atualizar = () => setTamanho({ largura: window.innerWidth, altura: window.innerHeight });
+    // Respeita quem prefere menos animação: sem tamanho definido, nada é renderizado
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const atualizar = () =>
+      setTamanho({ largura: window.innerWidth, altura: window.innerHeight });
     atualizar();
     window.addEventListener("resize", atualizar);
     return () => window.removeEventListener("resize", atualizar);

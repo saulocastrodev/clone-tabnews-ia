@@ -1,0 +1,6 @@
+# Arquivos de ferramentas locais, fora do código do projeto
+.agents/
+.claude/
+index.html
+skills-lock.json
+package-lock.json

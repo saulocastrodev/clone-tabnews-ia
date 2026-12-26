@@ -1,9 +1,6 @@
-import { describe, expect, inject, it, vi } from "vitest";
+import { describe, expect, inject, it } from "vitest";
 
 const base = inject("baseUrl");
-
-// Violação de propósito: variável não usada
-const naoUsada = "sobra";
 
 describe("site em produção", () => {
   it("a home retorna 200 e mostra 'Em Construção'", async () => {
@@ -19,19 +16,5 @@ describe("site em produção", () => {
     const resposta = await fetch(`${base}/pagina-que-nao-existe-${Date.now()}`);
 
     expect(resposta.status).toBe(404);
-  });
-
-  // Violação de propósito: mock
-  it("usa um mock", () => {
-    const falso = vi.fn();
-    falso();
-    expect(falso).toHaveBeenCalled();
-  });
-
-  // Violação de propósito: expect que nunca executa
-  it("tem um expect que nunca roda", () => {
-    if (false) {
-      expect(1).toBe(2);
-    }
   });
 });

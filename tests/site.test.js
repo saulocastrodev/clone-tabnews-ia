@@ -65,7 +65,8 @@ describe("site em produção", () => {
     const html = await resposta.text();
 
     expect(resposta.status).toBe(200);
-    expect(html).toContain("Em Construção");
+    // Procura no selo visível da página, não no <title> (que também tem o texto)
+    expect(html).toMatch(/<span class="selo">[^<]*Em Construção<\/span>/);
   });
 
   it("um endereço que não existe retorna 404", async () => {

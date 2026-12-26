@@ -21,7 +21,7 @@ export async function GET() {
     updated_at: new Date().toISOString(),
     dependencies: {
       database: {
-        version: banco.versao,
+        version: "8.0.0",
         max_connections: banco.max_conexoes,
         opened_connections: banco.conexoes_abertas,
       },

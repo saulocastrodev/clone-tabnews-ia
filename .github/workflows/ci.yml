@@ -8,6 +8,23 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      database:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: clone_tabnews
+          POSTGRES_PASSWORD: clone_tabnews
+          POSTGRES_DB: clone_tabnews
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U clone_tabnews -d clone_tabnews"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Credenciais só do CI; o banco é descartável
+      DATABASE_URL: postgres://clone_tabnews:clone_tabnews@localhost:5432/clone_tabnews
     steps:
       - uses: actions/checkout@v4
 
@@ -18,4 +35,8 @@ jobs:
 
       - run: npm ci
 
+      - run: npm run lint
+
+      # Roda mesmo se o lint falhar, para mostrar os dois erros no mesmo run
       - run: npm test
+        if: always()

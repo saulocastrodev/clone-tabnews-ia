@@ -1,11 +1,14 @@
 import pg from "pg";
+import { configuracaoDoBanco } from "../lib/banco";
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest";
 
 const base = inject("baseUrl");
 const databaseUrl = inject("databaseUrl");
 
 // Cliente próprio do teste, para conferir os valores direto no banco
-const cliente = new pg.Client({ connectionString: databaseUrl });
+const cliente = new pg.Client(
+  configuracaoDoBanco({ DATABASE_URL: databaseUrl }),
+);
 
 beforeAll(async () => {
   await cliente.connect();

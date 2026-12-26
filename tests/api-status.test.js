@@ -53,9 +53,3 @@ describe("GET /api/v1/status", () => {
     expect(banco.opened_connections).toBeLessThanOrEqual(banco.max_connections);
   });
 });
-
-describe("GET /api/v1/status (sem expect de propósito)", () => {
-  it("consulta o status sem validar nada", async () => {
-    await fetch(`${base}/api/v1/status`);
-  });
-});
